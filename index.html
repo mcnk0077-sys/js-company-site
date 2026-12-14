@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JS컴퍼니 크리에이터</title>
+<meta name="claude:search" content="MCN 회사의 크리에이터 모집·홍보용 웹사이트 시안. 비비드, 라이키&팬트리, 엑셀방송, 개인방송 네 가지 활동 분야를 소개하고 지원서를 받는 페이지. 블랙 바탕에 보라 포인트, 모바일에서는 앱처럼 하단 탭으로 이동한다.">
+<meta name="description" content="JS컴퍼니 MCN — 비비드, 라이키&팬트리, 엑셀방송, 개인방송 크리에이터 모집. 편집·보정·홍보, 체계적인 정산, 전문 셋팅팀과 매니지먼트를 지원합니다.">
+<meta name="theme-color" content="#0c0a12">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<script>
+/* ============================================================
+   회사 정보 — 여기만 바꾸면 사이트 전체(로고·본문·푸터·지원서 메일 제목)에 반영됩니다
+   name    : 한글 회사명
+   nameEn  : 영문 로고/푸터 표기
+   logo    : 로고 동그라미 안 글자
+   mailKey : Web3Forms 액세스 키 (지원서를 메일로 받기) — web3forms.com 에서 받을 메일 주소 입력 → 메일로 온 키를 붙여넣기
+   ============================================================ */
+window.SITE={
+  name:'JS컴퍼니',
+  nameEn:'JS COMPANY',
+  logo:'J',
+  mailKey:''
+};
+</script>
+<style>
+:root{color-scheme:dark;--bg:#0c0a12;--sf:#16121f;--sf2:#1f1a2b;--line:#2c2540;--ink:#f5f1fb;--mute:#a99fbd;--ac:#9b6bff;--vivid:#ff4d8d;--likey:#9b6bff;--excel:#f2c14e;--live:#33d1c4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.6vw,48px);font-weight:800}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(12,10,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--ac);display:grid;place-items:center;font-style:normal;font-size:15px;color:#0c0a12}
+nav.top{display:flex;gap:4px;margin-left:auto}
+nav.top a{padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px}
+nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--sf2)}
+header .btn{background:var(--ac);color:#0c0a12;min-height:42px;padding:0 20px;font-size:15px}
+@media(max-width:900px){nav.top{display:none}header .btn{margin-left:auto}}
+nav.tab{display:none}
+@media(max-width:900px){
+ nav.tab{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(18,14,26,.97);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ nav.tab a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;text-decoration:none;font-size:11.5px;color:var(--mute);font-weight:600;min-height:56px}
+ nav.tab a svg{width:22px;height:22px}
+ nav.tab a.on{color:var(--ink)}nav.tab a.on svg{color:var(--ac)}
+ body{padding-bottom:64px}
+}
+</style>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top"><i data-k="logo">J</i><span data-k="nameEn">JS COMPANY</span></a>
+  <nav class="top" aria-label="주요 메뉴">
+   <a href="#vivid">비비드</a><a href="#likey">라이키&amp;팬트리</a><a href="#excel">엑셀방송</a><a href="#live">개인방송</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn" href="#apply">지원하기</a>
+ </div>
+</header>
+
+<style>
+.hero{padding:56px 0 64px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,5.6vw,60px);font-weight:800;line-height:1.08}
+.hero h1 span{color:var(--ac)}
+.hero .lead{color:var(--mute);font-size:18px;margin:20px 0 28px;max-width:34em}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero .cta .btn:first-child{background:var(--ac);color:#0c0a12}
+.hero .cta .btn:last-child{background:var(--sf2);color:var(--ink);border:1px solid var(--line)}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:36px}
+.cats a{display:block;padding:14px;border-radius:14px;background:var(--sf);border:1px solid var(--line);text-decoration:none}
+.cats b{display:block;font-size:15px}.cats small{color:var(--mute);font-size:13px}
+.cats a::before{content:"";display:block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-bottom:10px}
+.art{width:100%;height:auto;display:block}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:32px}.art{max-width:520px;margin:0 auto}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <h1>방송도, 화보도, 수익도<br><span>회사가 같이</span> 만듭니다</h1>
+   <p class="lead">BJ·인플루언서 전문 MCN <b data-k="name" style="color:var(--ink)">JS컴퍼니</b>. 1:1 영상통화부터 구독형 화보, 엑셀방송, 개인방송까지 — 나에게 맞는 활동을 고르면 세팅·편집·정산·홍보는 회사가 맡습니다.</p>
+   <div class="cta"><a class="btn" href="#apply">1분 지원하기</a><a class="btn" href="#vivid">활동 분야 보기</a></div>
+   <div class="cats">
+    <a href="#vivid" style="--c:var(--vivid)"><b>비비드</b><small>1:1 영상통화</small></a>
+    <a href="#likey" style="--c:var(--likey)"><b>라이키&amp;팬트리</b><small>구독·화보 판매</small></a>
+    <a href="#excel" style="--c:var(--excel)"><b>엑셀방송</b><small>크루 방송</small></a>
+    <a href="#live" style="--c:var(--live)"><b>개인방송</b><small>나만의 채널</small></a>
+   </div>
+  </div>
+  <svg class="art" viewBox="0 0 560 520" role="img" aria-label="라이브 방송 화면과 구독 화보 카드가 겹쳐 있는 일러스트">
+   <circle cx="300" cy="260" r="230" fill="#16121f"/>
+   <circle cx="300" cy="260" r="160" fill="none" stroke="#2c2540" stroke-width="2" stroke-dasharray="4 10"/>
+   <!-- photo card -->
+   <g transform="translate(330 70) rotate(8)">
+    <rect width="190" height="250" rx="22" fill="#1f1a2b" stroke="#2c2540"/>
+    <rect x="14" y="14" width="162" height="170" rx="14" fill="#9b6bff"/>
+    <circle cx="95" cy="80" r="30" fill="#c9b2ff"/>
+    <path d="M40 184c8-42 30-62 55-62s47 20 55 62z" fill="#c9b2ff"/>
+    <rect x="14" y="198" width="96" height="12" rx="6" fill="#f5f1fb"/>
+    <rect x="14" y="218" width="64" height="10" rx="5" fill="#a99fbd"/>
+    <rect x="120" y="198" width="56" height="30" rx="15" fill="#f5f1fb"/>
+    <text x="148" y="218" text-anchor="middle" font-size="12" font-weight="800" fill="#0c0a12" font-family="Pretendard,sans-serif">구독</text>
+   </g>
+   <!-- phone -->
+   <g transform="translate(110 40)">
+    <rect width="240" height="440" rx="36" fill="#0c0a12" stroke="#3a3152" stroke-width="3"/>
+    <rect x="12" y="12" width="216" height="416" rx="26" fill="#241d33"/>
+    <rect x="12" y="12" width="216" height="290" rx="26" fill="#3b2d5c"/>
+    <circle cx="120" cy="150" r="46" fill="#ff9cc0"/>
+    <path d="M44 302c10-70 42-100 76-100s66 30 76 100z" fill="#ff9cc0"/>
+    <rect x="28" y="30" width="54" height="22" rx="11" fill="#ff4d8d"/>
+    <text x="55" y="45.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Pretendard,sans-serif">LIVE</text>
+    <rect x="90" y="30" width="62" height="22" rx="11" fill="rgba(0,0,0,.45)"/>
+    <text x="121" y="45.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Pretendard,sans-serif">● 1,284</text>
+    <rect x="28" y="318" width="150" height="26" rx="13" fill="#1a1426"/>
+    <rect x="40" y="328" width="90" height="7" rx="3.5" fill="#a99fbd"/>
+    <rect x="28" y="352" width="120" height="26" rx="13" fill="#1a1426"/>
+    <rect x="40" y="362" width="60" height="7" rx="3.5" fill="#a99fbd"/>
+    <rect x="28" y="386" width="184" height="30" rx="15" fill="#f2c14e"/>
+    <text x="120" y="406" text-anchor="middle" font-size="12" font-weight="800" fill="#0c0a12" font-family="Pretendard,sans-serif">후원 감사합니다!</text>
+    <g fill="#ff4d8d"><path d="M200 250c-8-8-20 0-12 10l12 12 12-12c8-10-4-18-12-10z"/><path d="M186 210c-5-5-13 0-8 7l8 8 8-8c5-7-3-12-8-7z" opacity=".7"/><path d="M204 176c-4-4-10 0-6 5l6 6 6-6c4-5-2-9-6-5z" opacity=".45"/></g>
+   </g>
+   <!-- ring light -->
+   <g transform="translate(64 330)"><circle r="44" fill="none" stroke="#33d1c4" stroke-width="10"/><circle r="22" fill="#16121f"/></g>
+  </svg>
+ </div>
+</section>
+
+<style>
+.sec{padding:88px 0;border-bottom:1px solid var(--line)}
+.sec .tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--c);margin-bottom:14px}
+.sec .tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.sec .intro{color:var(--mute);font-size:18px;max-width:40em;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:40px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15.5px}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--sf2);display:grid;place-items:center;margin-bottom:16px;color:var(--c)}
+.card .ic svg{width:22px;height:22px}
+.hl{background:var(--c);color:#0c0a12;border-color:transparent}.hl p{color:#2a2235}.hl .ic{background:rgba(0,0,0,.12);color:#0c0a12}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;counter-reset:s}
+.steps li{list-style:none;padding:0 18px 0 0;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#0c0a12;font-weight:800;margin-bottom:14px;position:relative;z-index:1}
+.steps li::after{content:"";position:absolute;top:20px;left:40px;right:0;height:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-size:17px;margin-bottom:4px}.steps span{color:var(--mute);font-size:15px}
+.steps{padding:0;margin-bottom:0}
+@media(max-width:760px){.steps{grid-template-columns:1fr;gap:22px}.steps li{padding:0 0 0 58px}.steps li::before{position:absolute;left:0;top:0;margin:0}.steps li::after{display:none}}
+.note{margin-top:28px;font-size:14px;color:var(--mute);padding:14px 16px;border-radius:12px;background:var(--sf);border:1px dashed var(--line)}
+.sub{font-size:22px;font-weight:800;margin-top:56px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.sec .btn.go{margin-top:36px;background:var(--c);color:#0c0a12}
+</style>
+
+<!-- 비비드 -->
+<section class="sec" id="vivid" style="--c:var(--vivid)">
+ <div class="wrap">
+  <div class="tag">VIVID · 1:1 영상통화</div>
+  <h2>집에서, 원하는 시간에<br>1:1 영상통화 크리에이터</h2>
+  <p class="intro">비비드(VIVID)는 1:1 실시간 영상통화 플랫폼입니다. <span data-k="name">JS컴퍼니</span> 에이전시 코드로 가입하면 가입부터 프로필 세팅, 정산 문의까지 전담 매니저가 함께합니다. 하루 한두 시간, 남는 시간에 시작할 수 있어요.</p>
+  <div class="grid">
+   <div class="card hl"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>자유로운 활동 시간</h3><p>출퇴근·고정 스케줄 없이 접속한 시간만큼 활동합니다. 재택 부업으로도 충분해요.</p></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg></div><h3>얼굴 공개는 선택</h3><p>마스크·소품·각도 연출 등 노출 수위는 본인이 정합니다. 매니저가 연출 방법을 함께 잡아드려요.</p></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3>개인 연락처 비노출</h3><p>모든 소통은 앱 안에서만. 개인 번호·SNS를 상대에게 알려줄 필요가 없습니다.</p></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c4 0 7 2.5 7 6 0 5-7 12-7 12S5 14 5 9c0-3.5 3-6 7-6z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>1:1 전담 매니저</h3><p>카카오톡·전화로 언제든 상담. 프로필 사진, 소개글, 수익 노하우까지 같이 다듬습니다.</p></div>
+  </div>
+  <p class="sub">시작은 이렇게</p>
+  <ol class="steps">
+   <li><b>상담 신청</b><span>아래 지원서를 남기면 매니저가 연락드려요.</span></li>
+   <li><b>가입 · 에이전시 코드</b><span>비비드 앱 가입 시 <span data-k="name">JS컴퍼니</span> 코드를 입력합니다.</span></li>
+   <li><b>프로필 세팅</b><span>사진·소개글을 회사가 함께 준비합니다.</span></li>
+   <li><b>활동 · 정산</b><span>통화·선물로 적립된 수익을 플랫폼 기준에 따라 정산받습니다.</span></li>
+  </ol>
+  <p class="note">만 19세 이상 성인만 지원할 수 있습니다. 통화 단가·정산 주기 등 수익 조건은 상담 시 실제 기준으로 안내드립니다.</p>
+  <a class="btn go" href="#apply" data-pick="비비드">비비드 지원하기</a>
+ </div>
+</section>
+
+<!-- 라이키 & 팬트리 -->
+<section class="sec" id="likey" style="--c:var(--likey)">
+ <div class="wrap">
+  <div class="tag">LIKEY &amp; FANTRIE · 구독형 화보</div>
+  <h2>사진만 올리세요.<br>편집·보정·홍보는 회사가 합니다</h2>
+  <p class="intro">라이키와 팬트리는 팬이 크리에이터를 월 구독하고, 화보·개인 사진을 개별 구매하는 플랫폼입니다. 올린 콘텐츠가 쌓일수록 구독자가 늘고, 판매 수익이 반복해서 들어오는 구조예요.</p>
+  <div class="split">
+   <div>
+    <p class="sub" style="margin-top:44px">수익이 만들어지는 구조</p>
+    <ol class="steps" style="grid-template-columns:1fr;gap:22px">
+     <li style="padding:0 0 0 58px"><b>촬영</b><span>화보 촬영 또는 셀프 사진을 준비합니다.</span></li>
+     <li style="padding:0 0 0 58px"><b>회사 편집 · 보정</b><span>포토샵 보정, 컷 선별, 시리즈 구성까지 회사가 작업합니다.</span></li>
+     <li style="padding:0 0 0 58px"><b>업로드 · 구독 오픈</b><span>구독 전용 피드와 개별 판매 앨범으로 나눠 올립니다.</span></li>
+     <li style="padding:0 0 0 58px"><b>홍보 → 수익</b><span>회사 SNS·인플루언서 채널로 유입을 만들고, 구독료와 판매 수익이 쌓입니다.</span></li>
+    </ol>
+   </div>
+   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
+    <div class="card hl"><h3>편집 · 포토샵 대행</h3><p>보정, 색감 통일, 썸네일 제작까지. 직접 편집할 시간이 없어도 됩니다.</p></div>
+    <div class="card"><h3>홍보 · 마케팅</h3><p>회사 SNS와 소속 크리에이터 네트워크로 프로필을 알립니다.</p></div>
+    <div class="card"><h3>업로드 일정 관리</h3><p>구독자가 이탈하지 않도록 올릴 주기와 콘텐츠 순서를 함께 짭니다.</p></div>
+    <div class="card"><h3>화보 기획</h3><p>컨셉, 의상, 장소 아이디어를 제안하고 촬영을 도와드립니다.</p></div>
+   </div>
+  </div>
+  <p class="note">만 19세 이상 성인만 지원할 수 있습니다. 각 플랫폼 이용약관과 콘텐츠 정책을 지켜 운영합니다.</p>
+  <a class="btn go" href="#apply" data-pick="라이키&팬트리">라이키&amp;팬트리 지원하기</a>
+ </div>
+</section>
+
+<!-- 엑셀방송 -->
+<section class="sec" id="excel" style="--c:var(--excel)">
+ <div class="wrap">
+  <div class="tag">EXCEL · 크루 방송</div>
+  <h2>정산은 투명하게,<br>지급은 확실하게</h2>
+  <p class="intro">엑셀방송은 여러 BJ가 한 방송에 함께 출연해 회차마다 후원 순위로 경쟁하는 크루 방송입니다. 혼자 시청자를 모으기 어려운 신인도 크루의 시청자를 함께 만나며 빠르게 성장할 수 있어요.</p>
+  <div class="grid">
+   <div class="card hl"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>체계적인 정산</h3><p>회차별 후원 내역을 매일 대조하고, 플랫폼 수수료와 분배 비율이 적힌 정산서를 드립니다. 내 몫이 어떻게 계산됐는지 숫자로 확인할 수 있어요.</p></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"/></svg></div><h3>탄탄한 자본금</h3><p>회사 자금이 안정적이라 정산이 밀리거나 지급이 끊길 걱정이 없습니다.</p></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M17 7H9.5a3 3 0 000 6h5a3 3 0 010 6H6"/></svg></div><h3>선지급 가능</h3><p>필요할 때 정산 예정 금액의 일부를 먼저 받을 수 있습니다. 조건은 상담 시 안내드려요.</p></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/></svg></div><h3>크루 운영 · 방송 관리</h3><p>방송 일정, 채널 연결 상태, 후원 내역을 회사가 꾸준히 점검합니다. 방송에만 집중하세요.</p></div>
+  </div>
+  <p class="sub">이런 분께 맞아요</p>
+  <div class="grid" style="margin-top:20px">
+   <div class="card"><p>방송 경험은 적지만 시청자 앞에서 끼를 보여주고 싶은 분</p></div>
+   <div class="card"><p>개인방송을 하고 있지만 시청자 수가 정체된 분</p></div>
+   <div class="card"><p>정산이 불투명했던 경험 때문에 믿을 수 있는 회사를 찾는 분</p></div>
+  </div>
+  <a class="btn go" href="#apply" data-pick="엑셀방송">엑셀방송 지원하기</a>
+ </div>
+</section>
+
+<!-- 개인방송 -->
+<section class="sec" id="live" style="--c:var(--live)">
+ <div class="wrap">
+  <div class="tag">PERSONAL · 개인방송</div>
+  <h2>장비부터 채널 성장까지,<br>혼자 고민하지 마세요</h2>
+  <p class="intro">SOOP·유튜브 등에서 나만의 채널을 운영하는 개인방송. 회사가 방송 환경을 직접 세팅해드리고, 콘텐츠 기획부터 브랜드 협업까지 매니지먼트로 함께합니다.</p>
+  <div class="grid">
+   <div class="card hl"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="2.5"/><path d="M12 16v5M8 21h8"/></svg></div><h3>전문 셋팅팀</h3><p>카메라, 조명, 마이크, 송출 프로그램(OBS)까지 전문 셋팅팀이 방송 환경을 맞춰드립니다. 장비를 몰라도 첫 방송부터 깔끔하게.</p></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>채널 성장 매니지먼트</h3><p>방송 시간대, 콘텐츠 방향, 시청자 소통 방식을 매니저와 함께 점검합니다.</p></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12l-8 8-8-8 8-8z"/><path d="M12 8v8M8 12h8"/></svg></div><h3>브랜드 협업 연결</h3><p>뷰티·패션 브랜드 광고와 제품 협찬을 회사가 직접 연결합니다.</p></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-11a4 4 0 017-2.6A4 4 0 0119 10c0 6.5-7 11-7 11z"/></svg></div><h3>방송 케어</h3><p>방송 중 이슈 대응, 일정 관리, 정산까지. 회사가 뒤에서 받쳐드립니다.</p></div>
+  </div>
+  <a class="btn go" href="#apply" data-pick="개인방송">개인방송 지원하기</a>
+ </div>
+</section>
+
+<style>
+#apply{--c:var(--ac)}
+.form{background:var(--sf);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+.form label em{color:var(--vivid);font-style:normal}
+.form input[type=text],.form input[type=tel],.form select,.form textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.form textarea{min-height:110px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked){background:var(--ac);color:#0c0a12;border-color:var(--ac)}
+.chips label:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute)}
+.agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--ac);flex:none}
+.form .btn{background:var(--ac);color:#0c0a12;width:100%;min-height:54px;font-size:17px}
+.err{color:var(--vivid);font-size:14px;min-height:1em}
+.done{display:none;background:var(--sf);border:1px solid var(--ac);border-radius:22px;padding:28px}
+.done.show{display:block}
+.done pre{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:16px;font:14px/1.6 Pretendard,sans-serif;color:var(--ink);margin:16px 0}
+.done .row{display:flex;gap:10px;flex-wrap:wrap}
+.done .btn{background:var(--ac);color:#0c0a12}.done .btn.ghost{background:var(--sf2);color:var(--ink)}
+@media(max-width:700px){.form{grid-template-columns:1fr;padding:20px}}
+</style>
+<section class="sec" id="apply">
+ <div class="wrap split">
+  <div>
+   <div class="tag" style="--c:var(--ac)">지원하기</div>
+   <h2>1분이면 충분해요</h2>
+   <p class="intro">관심 있는 분야만 골라 남겨주세요. 담당 매니저가 확인 후 카카오톡이나 연락처로 먼저 연락드립니다. 여러 분야를 함께 선택해도 됩니다.</p>
+   <p class="note" style="margin-top:24px">작성한 지원서는 담당자에게 바로 전달되며, 상담 목적으로만 사용됩니다.</p>
+  </div>
+  <div>
+   <form class="form" id="f" novalidate>
+    <div class="full"><label>지원 분야 <em>*</em></label>
+     <div class="chips" id="pick">
+      <label><input type="checkbox" name="field" value="비비드">비비드</label>
+      <label><input type="checkbox" name="field" value="라이키&팬트리">라이키&amp;팬트리</label>
+      <label><input type="checkbox" name="field" value="엑셀방송">엑셀방송</label>
+      <label><input type="checkbox" name="field" value="개인방송">개인방송</label>
+     </div>
+    </div>
+    <div><label for="nm">이름 또는 활동명 <em>*</em></label><input type="text" id="nm" autocomplete="name"></div>
+    <div><label for="age">연령대 <em>*</em></label><select id="age"><option value="">선택</option><option>20대 초반</option><option>20대 후반</option><option>30대</option><option>40대 이상</option></select></div>
+    <div><label for="ph">연락처 <em>*</em></label><input type="tel" id="ph" autocomplete="tel" placeholder="010-0000-0000"></div>
+    <div><label for="sns">카카오톡 ID 또는 인스타그램</label><input type="text" id="sns"></div>
+    <div class="full"><label for="ch">활동 중인 채널 링크 (있다면)</label><input type="text" id="ch" placeholder="SOOP·유튜브·인스타 등"></div>
+    <div class="full"><label for="tm">희망 활동 시간대</label><select id="tm"><option value="">선택</option><option>오전</option><option>오후</option><option>저녁</option><option>새벽</option><option>시간 협의</option></select></div>
+    <div class="full"><label for="me">간단한 자기소개</label><textarea id="me" placeholder="방송 경험, 관심 있는 콘텐츠, 궁금한 점 등"></textarea></div>
+    <div class="full agree"><input type="checkbox" id="adult"><label for="adult" style="font-weight:500;margin:0">만 19세 이상입니다. <em>*</em></label></div>
+    <div class="full agree"><input type="checkbox" id="pv"><label for="pv" style="font-weight:500;margin:0">개인정보 수집·이용에 동의합니다. 수집 항목: 이름, 연령대, 연락처, SNS ID / 목적: 지원 상담 / 보관: 상담 종료 후 즉시 파기 <em>*</em></label></div>
+    <p class="err full" id="er" aria-live="polite"></p>
+    <div class="full"><button class="btn" type="submit">지원서 보내기</button></div>
+   </form>
+   <div class="done" id="dn" aria-live="polite">
+    <h3 style="font-size:24px" id="dt">지원서가 접수됐어요</h3>
+    <p style="color:var(--mute);margin-top:8px" id="dm">담당 매니저가 확인 후 남겨주신 연락처로 연락드립니다. 지원해주셔서 감사합니다.</p>
+    <pre id="out" hidden></pre>
+    <div class="row" style="margin-top:20px"><button class="btn ghost" type="button" id="bk">처음으로</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#faq .wrap{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-weight:700;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:18px;font-size:24px;color:var(--ac);font-weight:400}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding:0 0 22px}
+</style>
+<section class="sec" id="faq">
+ <div class="wrap">
+  <h2 style="margin-bottom:24px">자주 묻는 질문</h2>
+  <div id="faqs"></div>
+ </div>
+</section>
+
+<style>
+footer{padding:48px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between}
+footer b{color:var(--ink);display:block;font-size:17px;margin-bottom:6px}
+footer a{text-decoration:none}
+</style>
+<footer>
+ <div class="wrap">
+  <div><b data-k="nameEn">JS COMPANY</b>BJ·인플루언서 전문 MCN</div>
+  <div>© 2026 <span data-k="nameEn">JS COMPANY</span>. All rights reserved.</div>
+ </div>
+</footer>
+
+<nav class="tab" aria-label="하단 메뉴">
+ <a href="#vivid" data-s="vivid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>비비드</a>
+ <a href="#likey" data-s="likey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>라이키</a>
+ <a href="#excel" data-s="excel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 2.7-5 6-5s6 2 6 5M14 15c3.3 0 8 1 8 5"/></svg>엑셀방송</a>
+ <a href="#live" data-s="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 000 11.4M17.7 6.3a8 8 0 010 11.4"/></svg>개인방송</a>
+ <a href="#apply" data-s="apply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>지원하기</a>
+</nav>
+
+<script>
+{
+const faqs=[
+ ["처음인데 지원해도 되나요?","네. 방송·화보 경험이 없어도 괜찮습니다. 세팅, 프로필, 콘텐츠 방향까지 매니저가 처음부터 함께합니다."],
+ ["여러 분야를 동시에 할 수 있나요?","가능합니다. 예를 들어 개인방송을 하면서 라이키·팬트리 화보를 함께 운영할 수 있어요. 상담 때 일정에 맞게 조합을 짜드립니다."],
+ ["정산은 어떻게 받나요?","분야별 플랫폼 기준에 따라 정산하고, 엑셀방송은 회차별 후원 내역과 분배 비율이 적힌 정산서를 함께 드립니다. 정확한 주기와 비율은 계약 전에 문서로 안내합니다."],
+ ["선지급은 누구나 받을 수 있나요?","엑셀방송 활동 중인 크리에이터를 대상으로 정산 예정 금액 범위 안에서 진행합니다. 구체적인 조건은 상담 시 안내드립니다."],
+ ["얼굴 공개가 꼭 필요한가요?","비비드는 얼굴 공개를 선택할 수 있습니다. 개인방송·엑셀방송은 콘텐츠에 따라 달라지니 상담 때 편하게 말씀해주세요."],
+ ["개인정보는 안전한가요?","지원서 정보는 상담 목적으로만 쓰고, 상담이 끝나면 파기합니다. 활동 중에도 개인 연락처를 시청자·이용자에게 공개하지 않습니다."]
+];
+document.getElementById('faqs').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{
+ const v=b.dataset.pick;document.querySelectorAll('#pick input').forEach(i=>{if(i.value===v)i.checked=true});
+}));
+
+const $=id=>document.getElementById(id);
+const S=window.SITE||{};
+document.querySelectorAll('[data-k]').forEach(el=>{const v=S[el.dataset.k];if(v)el.textContent=v});
+if(S.name)document.title=S.name+' 크리에이터';
+const f=$('f'),dn=$('dn'),sb=f.querySelector('button[type=submit]');
+f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const fields=[...document.querySelectorAll('#pick input:checked')].map(i=>i.value);
+ const miss=[];
+ if(!fields.length)miss.push('지원 분야');
+ if(!$('nm').value.trim())miss.push('이름');
+ if(!$('age').value)miss.push('연령대');
+ if(!$('ph').value.trim())miss.push('연락처');
+ if(!$('adult').checked)miss.push('만 19세 이상 확인');
+ if(!$('pv').checked)miss.push('개인정보 동의');
+ if(miss.length){$('er').textContent=miss.join(', ')+' 항목을 확인해주세요.';return}
+ $('er').textContent='';
+ const d={
+  '지원 분야':fields.join(', '),
+  '이름/활동명':$('nm').value.trim(),
+  '연령대':$('age').value,
+  '연락처':$('ph').value.trim(),
+  '카톡/인스타':$('sns').value.trim()||'-',
+  '채널 링크':$('ch').value.trim()||'-',
+  '희망 시간대':$('tm').value||'-',
+  '자기소개':$('me').value.trim()||'-'
+ };
+ const show=(t,m)=>{$('dt').textContent=t;$('dm').textContent=m;f.style.display='none';dn.classList.add('show');dn.scrollIntoView({block:'start'})};
+ if(!S.mailKey){
+  $('out').textContent=Object.entries(d).map(([k,v])=>k+': '+v).join('\n');$('out').hidden=false;
+  show('메일 연결 전이에요','관리자 안내: 파일 맨 위 SITE의 mailKey에 Web3Forms 키를 넣으면 이 지원서가 메일로 바로 전송됩니다.');return;
+ }
+ sb.disabled=true;sb.textContent='보내는 중…';
+ try{
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({access_key:S.mailKey,subject:`[${S.name||''} 지원서] ${d['지원 분야']} - ${d['이름/활동명']}`,from_name:(S.name||'')+' 웹사이트',...d})});
+  const j=await r.json();
+  if(!j.success)throw 0;
+  $('out').hidden=true;f.reset();
+  show('지원서가 접수됐어요','담당 매니저가 확인 후 남겨주신 연락처로 연락드립니다. 지원해주셔서 감사합니다.');
+ }catch(_){$('er').textContent='전송에 실패했어요. 잠시 후 다시 시도해주세요.'}
+ finally{sb.disabled=false;sb.textContent='지원서 보내기'}
+});
+$('bk').addEventListener('click',()=>{dn.classList.remove('show');f.style.display=''});
+
+const ids=['vivid','likey','excel','live','apply'];
+const links=document.querySelectorAll('nav.top a, nav.tab a');
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}})},{rootMargin:'-45% 0px -50% 0px'});
+ids.forEach(i=>io.observe($(i)));
+}
+</script>
+</body>
+</html>
