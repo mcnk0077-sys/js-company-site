@@ -14,13 +14,15 @@
    name    : 한글 회사명
    nameEn  : 영문 로고/푸터 표기
    logo    : 로고 동그라미 안 글자
+   vividRate : 비비드 계산기에 쓰는 분당 단가(원)
    mailKey : Web3Forms 액세스 키 (지원서를 메일로 받기) — web3forms.com 에서 받을 메일 주소 입력 → 메일로 온 키를 붙여넣기
    ============================================================ */
 window.SITE={
   name:'JS컴퍼니',
   nameEn:'JS COMPANY',
   logo:'J',
-  mailKey:''
+  mailKey:'f935dda2-94d2-4e86-a20f-0fc27ec76ae5',   // 지원서 받는 메일: mcnk0077@gmail.com
+  vividRate:0   // 비비드 크리에이터 분당 단가(원). 0이면 계산기에 "상담 시 안내"로 표시 — 실제 단가 확인 후 숫자 입력
 };
 </script>
 <style>
@@ -60,9 +62,9 @@ nav.tab{display:none}
 </style>
 <header>
  <div class="wrap">
-  <a class="logo" href="#top"><i data-k="logo">J</i><span data-k="nameEn">JS COMPANY</span></a>
+  <a class="logo" href="#home"><i data-k="logo">J</i><span data-k="nameEn">JS COMPANY</span></a>
   <nav class="top" aria-label="주요 메뉴">
-   <a href="#vivid">비비드</a><a href="#likey">라이키&amp;팬트리</a><a href="#excel">엑셀방송</a><a href="#live">개인방송</a><a href="#faq">FAQ</a>
+   <a href="#vivid">비비드</a><a href="#likey">라이키&amp;팬트리</a><a href="#excel">엑셀방송</a><a href="#live">개인방송</a>
   </nav>
   <a class="btn" href="#apply">지원하기</a>
  </div>
@@ -84,12 +86,12 @@ nav.tab{display:none}
 .art{width:100%;height:auto;display:block}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:32px}.art{max-width:520px;margin:0 auto}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="hero" id="top">
+<section class="hero home" id="top">
  <div class="wrap">
   <div>
    <h1>방송도, 화보도, 수익도<br><span>회사가 같이</span> 만듭니다</h1>
    <p class="lead">BJ·인플루언서 전문 MCN <b data-k="name" style="color:var(--ink)">JS컴퍼니</b>. 1:1 영상통화부터 구독형 화보, 엑셀방송, 개인방송까지 — 나에게 맞는 활동을 고르면 세팅·편집·정산·홍보는 회사가 맡습니다.</p>
-   <div class="cta"><a class="btn" href="#apply">1분 지원하기</a><a class="btn" href="#vivid">활동 분야 보기</a></div>
+   <div class="cta"><a class="btn" href="#apply">1분 지원하기</a><a class="btn" href="#fields">활동 분야 보기</a></div>
    <div class="cats">
     <a href="#vivid" style="--c:var(--vivid)"><b>비비드</b><small>1:1 영상통화</small></a>
     <a href="#likey" style="--c:var(--likey)"><b>라이키&amp;팬트리</b><small>구독·화보 판매</small></a>
@@ -137,6 +139,34 @@ nav.tab{display:none}
 </section>
 
 <style>
+.fields{padding:80px 0;border-bottom:1px solid var(--line)}
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}
+.fl a{display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:22px;background:var(--sf);border:1px solid var(--line);text-decoration:none;min-height:230px;transition:border-color .2s,transform .2s}
+.fl a:hover{border-color:var(--c);transform:translateY(-3px)}
+.fl .k{font-size:14px;font-weight:700;color:var(--c)}
+.fl h3{font-size:26px}
+.fl p{color:var(--mute);font-size:15.5px;flex:1}
+.fl .more{display:inline-flex;align-self:flex-start;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--c);color:#0c0a12;font-weight:800;font-size:15px}
+@media(max-width:700px){.fl{grid-template-columns:1fr}.fl a{min-height:0}}
+.view{display:none}.view.on{display:block}
+.home.off{display:none}
+.steps.v li::before{position:absolute;left:0;top:0;margin:0}.steps.v li::after{display:none}
+.back{display:flex;width:max-content;align-items:center;gap:6px;min-height:44px;margin-bottom:20px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px}
+.back:hover{color:var(--ink)}
+</style>
+<section class="fields home" id="fields">
+ <div class="wrap">
+  <h2>나에게 맞는 활동을 골라보세요</h2>
+  <div class="fl">
+   <a href="#vivid" style="--c:var(--vivid)"><span class="k">VIVID · 1:1 영상통화</span><h3>비비드</h3><p>집에서 원하는 시간에 하는 1:1 영상통화 크리에이터. 얼굴 공개는 선택, 전담 매니저가 처음부터 함께합니다.</p><span class="more">비비드 알아보기 →</span></a>
+   <a href="#likey" style="--c:var(--likey)"><span class="k">LIKEY &amp; FANTRIE · 구독형 화보</span><h3>라이키&amp;팬트리</h3><p>화보·개인 사진으로 구독과 판매 수익을 만드는 구조. 편집·포토샵·홍보는 회사가 맡습니다.</p><span class="more">라이키&amp;팬트리 알아보기 →</span></a>
+   <a href="#excel" style="--c:var(--excel)"><span class="k">EXCEL · 크루 방송</span><h3>엑셀방송</h3><p>여러 BJ가 함께하는 크루 방송. 체계적인 정산, 탄탄한 자본금, 선지급까지 가능합니다.</p><span class="more">엑셀방송 알아보기 →</span></a>
+   <a href="#live" style="--c:var(--live)"><span class="k">PERSONAL · 개인방송</span><h3>개인방송</h3><p>나만의 채널을 키우는 개인방송. 전문 셋팅팀과 매니지먼트가 장비부터 성장까지 지원합니다.</p><span class="more">개인방송 알아보기 →</span></a>
+  </div>
+ </div>
+</section>
+
+<style>
 .sec{padding:88px 0;border-bottom:1px solid var(--line)}
 .sec .tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--c);margin-bottom:14px}
 .sec .tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
@@ -163,9 +193,34 @@ nav.tab{display:none}
 .sec .btn.go{margin-top:36px;background:var(--c);color:#0c0a12}
 </style>
 
+<style>
+.box{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.box h3.t{font-size:22px;margin-bottom:16px}
+.flow{padding:0;margin:0}
+.flow li{list-style:none;background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.flow li+li{margin-top:24px}
+.flow li+li::before{content:"↓";position:absolute;top:-22px;left:18px;color:var(--c);font-weight:800}
+.flow b{display:block;font-size:16px}.flow span{color:var(--mute);font-size:14.5px}
+.calc{background:var(--sf2);border-radius:20px;padding:24px;border:1px solid var(--line)}
+.calc .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.calc label{font-size:13.5px;color:var(--mute);display:block;margin-bottom:6px;font-weight:600}
+.calc input,.calc select{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:16px}
+.calc .res{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.calc .cap{font-size:14px;color:var(--mute)}
+.calc .big{font-size:clamp(28px,4vw,40px);font-weight:800;color:var(--c);line-height:1.2;margin:4px 0 12px}
+.calc .ln{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;color:var(--mute);padding:4px 0;border-bottom:1px dashed var(--line)}
+.calc .ln b{color:var(--ink);font-weight:600;text-align:right}
+.sm{font-size:13.5px;color:var(--mute);margin-top:14px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.links a{display:inline-flex;flex-direction:column;justify-content:center;padding:12px 18px;border-radius:14px;background:var(--sf);border:1px solid var(--line);text-decoration:none;min-height:56px}
+.links a:hover{border-color:var(--c)}
+.links b{font-size:15px}.links small{color:var(--mute);font-size:13px}
+@media(max-width:900px){.box{grid-template-columns:1fr}}
+</style>
 <!-- 비비드 -->
-<section class="sec" id="vivid" style="--c:var(--vivid)">
+<section class="sec view" id="vivid" style="--c:var(--vivid)">
  <div class="wrap">
+  <a class="back" href="#fields">← 전체 활동 분야</a>
   <div class="tag">VIVID · 1:1 영상통화</div>
   <h2>집에서, 원하는 시간에<br>1:1 영상통화 크리에이터</h2>
   <p class="intro">비비드(VIVID)는 1:1 실시간 영상통화 플랫폼입니다. <span data-k="name">JS컴퍼니</span> 에이전시 코드로 가입하면 가입부터 프로필 세팅, 정산 문의까지 전담 매니저가 함께합니다. 하루 한두 시간, 남는 시간에 시작할 수 있어요.</p>
@@ -183,20 +238,43 @@ nav.tab{display:none}
    <li><b>활동 · 정산</b><span>통화·선물로 적립된 수익을 플랫폼 기준에 따라 정산받습니다.</span></li>
   </ol>
   <p class="note">만 19세 이상 성인만 지원할 수 있습니다. 통화 단가·정산 주기 등 수익 조건은 상담 시 실제 기준으로 안내드립니다.</p>
+  <div class="box">
+   <div>
+    <h3 class="t">수익 구조</h3>
+    <ol class="flow">
+     <li><b>이용자가 보석 충전</b><span>비비드 이용자는 앱에서 보석(유료 재화)을 구매합니다.</span></li>
+     <li><b>영상통화 · 선물에 사용</b><span>나와의 1:1 통화와 선물에 쓰인 보석이 내 수익으로 적립됩니다.</span></li>
+     <li><b>플랫폼 정산</b><span>적립된 수익을 비비드 정산 기준에 따라 지급받습니다.</span></li>
+     <li><b>회사 케어 · 분배</b><span>정산 내역은 회사가 함께 확인하고, 분배 조건은 계약서에 명시합니다.</span></li>
+    </ol>
+    <h3 class="t" style="margin-top:36px">플랫폼 바로가기</h3>
+    <div class="links"><a href="https://official.vivid.onl" target="_blank" rel="noopener"><b>비비드 공식 사이트 ↗</b><small>official.vivid.onl</small></a><a href="https://apps.apple.com/kr/app/id6752241786" target="_blank" rel="noopener"><b>앱스토어 ↗</b><small>VIVID 비비드</small></a></div>
+   </div>
+   <div class="calc" id="c-vivid">
+    <h3 class="t">예상 수익 계산기</h3>
+    <div class="in">
+     <div><label for="v-min">하루 통화 시간(분)</label><input id="v-min" type="number" inputmode="numeric" value="60" min="0"></div>
+     <div><label for="v-day">한 달 활동일</label><input id="v-day" type="number" inputmode="numeric" value="20" min="0" max="31"></div>
+    </div>
+    <div class="res"><div class="cap">한 달 예상 수익</div><div class="big" id="v-big"></div><div id="v-ln"></div></div>
+    <p class="sm">통화 단가는 상담 시 실제 기준으로 안내드립니다. 계산 결과는 참고용이며 실제 수익은 활동량에 따라 달라집니다.</p>
+   </div>
+  </div>
   <a class="btn go" href="#apply" data-pick="비비드">비비드 지원하기</a>
  </div>
 </section>
 
 <!-- 라이키 & 팬트리 -->
-<section class="sec" id="likey" style="--c:var(--likey)">
+<section class="sec view" id="likey" style="--c:var(--likey)">
  <div class="wrap">
+  <a class="back" href="#fields">← 전체 활동 분야</a>
   <div class="tag">LIKEY &amp; FANTRIE · 구독형 화보</div>
   <h2>사진만 올리세요.<br>편집·보정·홍보는 회사가 합니다</h2>
   <p class="intro">라이키와 팬트리는 팬이 크리에이터를 월 구독하고, 화보·개인 사진을 개별 구매하는 플랫폼입니다. 올린 콘텐츠가 쌓일수록 구독자가 늘고, 판매 수익이 반복해서 들어오는 구조예요.</p>
   <div class="split">
    <div>
     <p class="sub" style="margin-top:44px">수익이 만들어지는 구조</p>
-    <ol class="steps" style="grid-template-columns:1fr;gap:22px">
+    <ol class="steps v" style="grid-template-columns:1fr;gap:22px">
      <li style="padding:0 0 0 58px"><b>촬영</b><span>화보 촬영 또는 셀프 사진을 준비합니다.</span></li>
      <li style="padding:0 0 0 58px"><b>회사 편집 · 보정</b><span>포토샵 보정, 컷 선별, 시리즈 구성까지 회사가 작업합니다.</span></li>
      <li style="padding:0 0 0 58px"><b>업로드 · 구독 오픈</b><span>구독 전용 피드와 개별 판매 앨범으로 나눠 올립니다.</span></li>
@@ -211,13 +289,39 @@ nav.tab{display:none}
    </div>
   </div>
   <p class="note">만 19세 이상 성인만 지원할 수 있습니다. 각 플랫폼 이용약관과 콘텐츠 정책을 지켜 운영합니다.</p>
+  <div class="box">
+   <div>
+    <h3 class="t">수익 구조</h3>
+    <ol class="flow">
+     <li><b>팬 결제</b><span>월 구독료(멤버십) + 개별 사진·영상 판매 + 선물(하트·트리)</span></li>
+     <li><b>플랫폼 수수료 차감</b><span>결제대행 수수료(약 5%)와 플랫폼 수수료를 뺀 금액이 내 수익입니다. 라이키 안내 예시는 플랫폼 수수료 20%이며, 크리에이터마다 다를 수 있습니다.</span></li>
+     <li><b>세금 차감</b><span>부가세(수익의 1/11)를 뺀 금액에서 개인·프리랜서는 원천징수 3.3%를 추가로 뺍니다. 사업자는 원천징수가 없습니다.</span></li>
+     <li><b>정산 지급</b><span>라이키는 월~일 1주 단위로 정산해 다음 주 목요일에 지급합니다. 5만원 미만은 다음 정산으로 이월됩니다.</span></li>
+    </ol>
+    <p class="sm">팬트리는 멤버십 구독과 게시물 단위 유료 판매를 지원하고, 첫 달 구독 할인(10·20·30%)으로 신규 팬을 모을 수 있습니다. 팬트리 수수료는 크리에이터 전환 시 안내되는 조건을 따릅니다.</p>
+    <h3 class="t" style="margin-top:36px">플랫폼 바로가기</h3>
+    <div class="links"><a href="https://likey.me" target="_blank" rel="noopener"><b>라이키 ↗</b><small>likey.me</small></a><a href="https://fantrie.com" target="_blank" rel="noopener"><b>팬트리 ↗</b><small>fantrie.com</small></a></div>
+   </div>
+   <div class="calc" id="c-likey">
+    <h3 class="t">예상 수익 계산기</h3>
+    <div class="in">
+     <div><label for="l-price">월 구독료(원)</label><input id="l-price" type="number" inputmode="numeric" value="9900" min="0" step="100"></div>
+     <div><label for="l-subs">구독자 수(명)</label><input id="l-subs" type="number" inputmode="numeric" value="30" min="0"></div>
+     <div><label for="l-sale">월 개별 판매 매출(원)</label><input id="l-sale" type="number" inputmode="numeric" value="300000" min="0" step="10000"></div>
+     <div><label for="l-type">정산 유형</label><select id="l-type"><option value="p">개인 · 프리랜서</option><option value="b">사업자</option></select></div>
+    </div>
+    <div class="res"><div class="cap">한 달 예상 정산액</div><div class="big" id="l-big"></div><div id="l-ln"></div></div>
+    <p class="sm">라이키 고객센터의 정산 산출식(결제대행 약 5% + 플랫폼 수수료 20% 예시)을 기준으로 한 참고용 계산입니다. 회사와의 분배는 계약 시 안내드립니다.</p>
+   </div>
+  </div>
   <a class="btn go" href="#apply" data-pick="라이키&팬트리">라이키&amp;팬트리 지원하기</a>
  </div>
 </section>
 
 <!-- 엑셀방송 -->
-<section class="sec" id="excel" style="--c:var(--excel)">
+<section class="sec view" id="excel" style="--c:var(--excel)">
  <div class="wrap">
+  <a class="back" href="#fields">← 전체 활동 분야</a>
   <div class="tag">EXCEL · 크루 방송</div>
   <h2>정산은 투명하게,<br>지급은 확실하게</h2>
   <p class="intro">엑셀방송은 여러 BJ가 한 방송에 함께 출연해 회차마다 후원 순위로 경쟁하는 크루 방송입니다. 혼자 시청자를 모으기 어려운 신인도 크루의 시청자를 함께 만나며 빠르게 성장할 수 있어요.</p>
@@ -233,13 +337,38 @@ nav.tab{display:none}
    <div class="card"><p>개인방송을 하고 있지만 시청자 수가 정체된 분</p></div>
    <div class="card"><p>정산이 불투명했던 경험 때문에 믿을 수 있는 회사를 찾는 분</p></div>
   </div>
+  <div class="box">
+   <div>
+    <h3 class="t">수익 구조</h3>
+    <ol class="flow">
+     <li><b>방송 중 후원</b><span>시청자가 회차마다 별풍선으로 후원하고, 순위가 매겨집니다.</span></li>
+     <li><b>플랫폼 환전</b><span>SOOP 별풍선은 1개(100원 가치)당 일반 60원 · 베스트 70원 · 파트너 80원으로 환전됩니다.</span></li>
+     <li><b>회사 정산 · 분배</b><span>회차별 후원 내역을 매일 대조하고, 계약서의 분배율대로 내 몫을 계산해 정산서로 드립니다.</span></li>
+     <li><b>지급 · 선지급</b><span>개인은 원천징수 3.3%를 뺀 금액을 받습니다. 필요하면 정산 예정 금액 안에서 선지급을 받을 수 있습니다.</span></li>
+    </ol>
+    <h3 class="t" style="margin-top:36px">플랫폼 바로가기</h3>
+    <div class="links"><a href="https://www.sooplive.co.kr" target="_blank" rel="noopener"><b>SOOP ↗</b><small>sooplive.co.kr</small></a><a href="https://www.youtube.com" target="_blank" rel="noopener"><b>유튜브 ↗</b><small>youtube.com</small></a></div>
+   </div>
+   <div class="calc" id="c-excel">
+    <h3 class="t">예상 수익 계산기</h3>
+    <div class="in">
+     <div><label for="e-bal">회차당 받는 별풍선(개)</label><input id="e-bal" type="number" inputmode="numeric" value="3000" min="0" step="100"></div>
+     <div><label for="e-cnt">한 달 방송 회차</label><input id="e-cnt" type="number" inputmode="numeric" value="8" min="0"></div>
+     <div><label for="e-grd">SOOP 등급</label><select id="e-grd"><option value="60">일반 (개당 60원)</option><option value="70">베스트 (개당 70원)</option><option value="80">파트너 (개당 80원)</option></select></div>
+     <div><label for="e-shr">내 분배율(%)</label><input id="e-shr" type="number" inputmode="numeric" value="60" min="0" max="100"></div>
+    </div>
+    <div class="res"><div class="cap">한 달 예상 수령액 (개인 기준)</div><div class="big" id="e-big"></div><div id="e-ln"></div></div>
+    <p class="sm">별풍선 개수와 분배율은 예시값입니다. 실제 분배율은 계약 시 확정되며, 결과는 참고용입니다.</p>
+   </div>
+  </div>
   <a class="btn go" href="#apply" data-pick="엑셀방송">엑셀방송 지원하기</a>
  </div>
 </section>
 
 <!-- 개인방송 -->
-<section class="sec" id="live" style="--c:var(--live)">
+<section class="sec view" id="live" style="--c:var(--live)">
  <div class="wrap">
+  <a class="back" href="#fields">← 전체 활동 분야</a>
   <div class="tag">PERSONAL · 개인방송</div>
   <h2>장비부터 채널 성장까지,<br>혼자 고민하지 마세요</h2>
   <p class="intro">SOOP·유튜브 등에서 나만의 채널을 운영하는 개인방송. 회사가 방송 환경을 직접 세팅해드리고, 콘텐츠 기획부터 브랜드 협업까지 매니지먼트로 함께합니다.</p>
@@ -248,6 +377,29 @@ nav.tab{display:none}
    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>채널 성장 매니지먼트</h3><p>방송 시간대, 콘텐츠 방향, 시청자 소통 방식을 매니저와 함께 점검합니다.</p></div>
    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12l-8 8-8-8 8-8z"/><path d="M12 8v8M8 12h8"/></svg></div><h3>브랜드 협업 연결</h3><p>뷰티·패션 브랜드 광고와 제품 협찬을 회사가 직접 연결합니다.</p></div>
    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-11a4 4 0 017-2.6A4 4 0 0119 10c0 6.5-7 11-7 11z"/></svg></div><h3>방송 케어</h3><p>방송 중 이슈 대응, 일정 관리, 정산까지. 회사가 뒤에서 받쳐드립니다.</p></div>
+  </div>
+  <div class="box">
+   <div>
+    <h3 class="t">수익 구조</h3>
+    <ol class="flow">
+     <li><b>후원 · 구독 · 광고</b><span>SOOP 별풍선과 구독, 유튜브 슈퍼챗·멤버십, 그리고 회사가 연결하는 브랜드 광고비</span></li>
+     <li><b>플랫폼 환전</b><span>SOOP 별풍선은 1개당 일반 60원 · 베스트 70원 · 파트너 80원. 베스트는 선정된 이후부터 적용됩니다.</span></li>
+     <li><b>세금 차감 · 지급</b><span>개인은 원천징수 3.3%가 빠집니다. 브랜드 광고 수익은 건별로 별도 정산합니다.</span></li>
+    </ol>
+    <p class="sm">SOOP은 2027년 2월부터 선물일로부터 6개월 안에 결제가 취소·환불된 별풍선을 정산금에서 차감합니다. 회사가 정산 내역을 함께 확인해드립니다.</p>
+    <h3 class="t" style="margin-top:36px">플랫폼 바로가기</h3>
+    <div class="links"><a href="https://www.sooplive.co.kr" target="_blank" rel="noopener"><b>SOOP ↗</b><small>sooplive.co.kr</small></a><a href="https://www.youtube.com" target="_blank" rel="noopener"><b>유튜브 ↗</b><small>youtube.com</small></a></div>
+   </div>
+   <div class="calc" id="c-live">
+    <h3 class="t">예상 수익 계산기</h3>
+    <div class="in">
+     <div><label for="p-bal">하루 평균 별풍선(개)</label><input id="p-bal" type="number" inputmode="numeric" value="500" min="0" step="50"></div>
+     <div><label for="p-day">한 달 방송일</label><input id="p-day" type="number" inputmode="numeric" value="20" min="0" max="31"></div>
+     <div style="grid-column:1/-1"><label for="p-grd">SOOP 등급</label><select id="p-grd"><option value="60">일반 (개당 60원)</option><option value="70">베스트 (개당 70원)</option><option value="80">파트너 (개당 80원)</option></select></div>
+    </div>
+    <div class="res"><div class="cap">한 달 예상 수령액 (개인 기준, 별풍선만)</div><div class="big" id="p-big"></div><div id="p-ln"></div></div>
+    <p class="sm">별풍선 개수는 예시값입니다. 구독·광고 수익은 포함하지 않았고, 회사와의 분배는 계약 시 안내드립니다.</p>
+   </div>
   </div>
   <a class="btn go" href="#apply" data-pick="개인방송">개인방송 지원하기</a>
  </div>
@@ -277,9 +429,10 @@ nav.tab{display:none}
 .done .btn{background:var(--ac);color:#0c0a12}.done .btn.ghost{background:var(--sf2);color:var(--ink)}
 @media(max-width:700px){.form{grid-template-columns:1fr;padding:20px}}
 </style>
-<section class="sec" id="apply">
+<section class="sec view" id="apply">
  <div class="wrap split">
   <div>
+   <a class="back" href="#fields">← 전체 활동 분야</a><br>
    <div class="tag" style="--c:var(--ac)">지원하기</div>
    <h2>1분이면 충분해요</h2>
    <p class="intro">관심 있는 분야만 골라 남겨주세요. 담당 매니저가 확인 후 카카오톡이나 연락처로 먼저 연락드립니다. 여러 분야를 함께 선택해도 됩니다.</p>
@@ -326,7 +479,7 @@ summary::after{content:"+";position:absolute;right:6px;top:18px;font-size:24px;c
 details[open] summary::after{content:"–"}
 details p{color:var(--mute);padding:0 0 22px}
 </style>
-<section class="sec" id="faq">
+<section class="sec home" id="faq">
  <div class="wrap">
   <h2 style="margin-bottom:24px">자주 묻는 질문</h2>
   <div id="faqs"></div>
@@ -415,10 +568,38 @@ f.addEventListener('submit',async e=>{
 });
 $('bk').addEventListener('click',()=>{dn.classList.remove('show');f.style.display=''});
 
-const ids=['vivid','likey','excel','live','apply'];
+const won=n=>{n=Math.round(n);if(n<=0)return '0원';const e=Math.floor(n/1e8),m=Math.floor(n%1e8/1e4),r=n%1e4;let t='';if(e)t+=e+'억 ';if(m)t+=m.toLocaleString()+'만 ';if(r)t+=r.toLocaleString();return t.trim()+'원'};
+const num=id=>Math.max(0,+document.getElementById(id).value||0);
+const lines=(id,arr)=>{document.getElementById(id).innerHTML=arr.map(([a,b])=>`<div class="ln"><span>${a}</span><b>${b}</b></div>`).join('')};
+const calcs={
+ vivid(){const m=num('v-min'),d=num('v-day'),r=+S.vividRate||0,tot=m*d;
+  if(!r){$('v-big').textContent='상담 시 안내';lines('v-ln',[['하루 통화',m+'분'],['한 달 활동',d+'일'],['한 달 총 통화',tot.toLocaleString()+'분 ('+(tot/60).toFixed(1)+'시간)']]);return}
+  $('v-big').textContent=won(tot*r);lines('v-ln',[['한 달 총 통화',m+'분 × '+d+'일 = '+tot.toLocaleString()+'분'],['분당 단가',r.toLocaleString()+'원'],['예상 수익',tot.toLocaleString()+'분 × '+r.toLocaleString()+'원 = '+won(tot*r)]])},
+ likey(){const g=num('l-price')*num('l-subs')+num('l-sale'),pg=g*.05,fee=g*.2,rev=g-pg-fee,vat=rev/11,base=rev-vat,biz=$('l-type').value==='b',tax=biz?0:base*.033,fin=biz?rev:base-tax;
+  $('l-big').textContent=won(fin);
+  lines('l-ln',[['총 결제액','구독 '+won(num('l-price')*num('l-subs'))+' + 판매 '+won(num('l-sale'))+' = '+won(g)],['결제대행 수수료 (약 5%)','− '+won(pg)],['플랫폼 수수료 (예시 20%)','− '+won(fee)],['수익',won(rev)]].concat(biz?[['사업자 지급액 (부가세 포함, 세금계산서 발행)',won(rev)]]:[['부가세 (수익의 1/11)','− '+won(vat)],['정산금',won(base)],['원천징수 3.3%','− '+won(tax)],['최종 정산액',won(fin)]]))},
+ excel(){const b=num('e-bal'),c=num('e-cnt'),r=+$('e-grd').value,sh=Math.min(100,num('e-shr')),tb=b*c,pl=tb*r,pre=pl*sh/100,tax=pre*.033;
+  $('e-big').textContent=won(pre-tax);
+  lines('e-ln',[['한 달 별풍선',b.toLocaleString()+'개 × '+c+'회 = '+tb.toLocaleString()+'개'],['플랫폼 환전 (개당 '+r+'원)',won(pl)],['내 분배 ('+sh+'%)',won(pre)],['원천징수 3.3%','− '+won(tax)],['예상 수령액',won(pre-tax)]])},
+ live(){const b=num('p-bal'),d=num('p-day'),r=+$('p-grd').value,tb=b*d,pre=tb*r,tax=pre*.033;
+  $('p-big').textContent=won(pre-tax);
+  lines('p-ln',[['한 달 별풍선',b.toLocaleString()+'개 × '+d+'일 = '+tb.toLocaleString()+'개'],['플랫폼 환전 (개당 '+r+'원)',won(pre)],['원천징수 3.3%','− '+won(tax)],['예상 수령액',won(pre-tax)]])}
+};
+Object.entries(calcs).forEach(([k,fn])=>{const box=$('c-'+k);box.addEventListener('input',fn);box.addEventListener('change',fn);fn()});
+
+const views=['vivid','likey','excel','live','apply'];
 const links=document.querySelectorAll('nav.top a, nav.tab a');
-const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}})},{rootMargin:'-45% 0px -50% 0px'});
-ids.forEach(i=>io.observe($(i)));
+function route(){
+ const h=location.hash.slice(1);
+ const v=views.includes(h)?h:'';
+ document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.id===v));
+ document.querySelectorAll('.home').forEach(el=>el.classList.toggle('off',!!v));
+ links.forEach(a=>a.classList.toggle('on',v&&a.getAttribute('href')==='#'+v));
+ if(v)window.scrollTo(0,0);
+ else if(h&&h!=='home'){const t=document.getElementById(h);if(t)t.scrollIntoView()}
+ else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
 }
 </script>
 </body>
